@@ -1494,9 +1494,10 @@ header .rb-pil:focus-visible { outline:2px solid var(--robey-color-black); outli
 
 /* K1: "15 stuks" in de kop van een artikel */
 .rb-wk__tel b { font-size:var(--robey-text-12); }
-/* K2: lucht tussen het kopje Artikelen en de eerste kaart */
-.rb-order__artkop .rb-h2 { margin-bottom:12px; }
-@media (min-width:1340px) { .rb-order__artkop .rb-h2 { margin-bottom:12px; } }
+/* K2: onder Facturen en Artikelen dezelfde ruimte als onder Zendingen (Dennis, 13 december) */
+.rb-account .rb-h2--facturen, .rb-account .rb-order__artkop .rb-h2 { margin-bottom:10px; }
+@media (min-width:1340px) { .rb-account .rb-h2--facturen, .rb-account .rb-order__artkop .rb-h2 { margin-bottom:12px; } }
+.rb-account .rb-order__artkop + .rb-wk--order, .rb-account .rb-c-artikelen > .rb-wk--order:first-child { margin-top:0; }
 
 /* K9: het grijze vlak van een artikel met de hoeken van het witte vlak erin, ook het matenblok op de productpagina */
 @media (min-width:768px) {
