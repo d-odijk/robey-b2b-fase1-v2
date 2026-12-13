@@ -1693,6 +1693,7 @@ header .rb-pil--goud:hover .rb-pil__tel, header.is-mc .rb-pil--goud .rb-pil__tel
 }
 /* Orders en facturen heeft met Seizoen een filter meer: het zoekveld krimpt, zodat de werkbalk op 768 px binnen de pagina blijft */
 .rb-azoek { min-width:0; }
+.rb-aantal__haak { white-space:nowrap; font-variant-numeric:tabular-nums; }   /* (120) gaat als geheel naar de volgende regel; vaste cijferbreedte, zodat label en wisselknop niet verspringen bij elke +1 */
 /* account kiezen */
 .rb-acckies__uitleg { margin:0 0 18px; }
 .rb-otab td.rb-acckies__label { width:1%; }
@@ -1940,7 +1941,7 @@ header .rb-pil--goud:hover .rb-pil__tel, header.is-mc .rb-pil--goud .rb-pil__tel
   <div class="rb-kruimel"><a href="#" data-ga="home">Home</a> <span class="rb-kruimel__sep">/</span> <span class="rb-kruimel__hier">Winkelwagen</span></div>
   <div class="rb-cart__leeg" hidden><h1 class="rb-kop1">Winkelwagen</h1><p class="rb-cart__leegtekst">Je winkelwagen is leeg. Artikelen die je op een productpagina invult, verschijnen hier.</p><a href="#" class="robey-button robey-button--black" data-ga="plp">Naar de catalogus</a></div>
   <section class="rb-wagen is-aan" data-modus="voorraad">
-    <div class="rb-wagen__koprij"><h1 class="rb-kop1 rb-wagen__kop"><span>Winkelwagen</span><span class="robey-cart-label robey-cart-label--stock">Voorraad</span></h1>
+    <div class="rb-wagen__koprij"><h1 class="rb-kop1 rb-wagen__kop"><span>Winkelwagen<span class="rb-aantal"></span></span><span class="robey-cart-label robey-cart-label--stock">Voorraad</span></h1>
     <div class="rb-wagen__links"><button type="button" class="rb-wagen__wissel" data-wissel="voorverkoop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12M15 4l3 3-3 3"/><path d="M18 17H6M9 14l-3 3 3 3"/></svg><span>Wissel naar Productie</span></button><a href="#" class="rb-cart__legen rb-cart__legen--kop" data-legen>Winkelwagen legen</a></div></div>
     <div class="rb-cart__tools">
       <span class="rb-cart__zoek"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Zoek</span></span>
@@ -1952,7 +1953,7 @@ header .rb-pil--goud:hover .rb-pil__tel, header.is-mc .rb-pil--goud .rb-pil__tel
     <div class="rb-ko rb-ko--rij"><h2 class="rb-ko__kop">Kostenoverzicht</h2><div class="rb-ko__som"><div class="rb-ko__blok"><span class="rb-ko__lbl">Subtotaal <span class="rb-ko__stuks">(0 stuks)</span></span><span class="rb-ko__val rb-ko__subtotaal">&euro; 0,00</span></div><div class="rb-ko__blok"><span class="rb-ko__lbl">Aanvullende korting (30%)</span><span class="rb-ko__val rb-ko__korting">&minus; &euro; 0,00</span></div><div class="rb-ko__blok"><span class="rb-ko__lbl">Na korting</span><span class="rb-ko__val rb-ko__netto">&euro; 0,00</span></div><div class="rb-ko__blok"><span class="rb-ko__lbl">Verzendkosten<button type="button" class="rb-ko__info" aria-expanded="false" aria-label="Wanneer is de levering gratis?"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#898989" stroke="none"/><rect x="10.8" y="9.8" width="2.4" height="8" rx="1.2" fill="#ffffff" stroke="none"/><circle cx="12" cy="6.6" r="1.5" fill="#ffffff" stroke="none"/></svg></button><span class="rb-ko__uitleg" role="status" hidden></span></span><span class="rb-ko__val rb-ko__verzend">Gratis</span></div><div class="rb-ko__blok rb-ko__blok--totaal"><span class="rb-ko__lbl">Totaal excl. btw</span><span class="rb-ko__val rb-ko__totaal">&euro; 0,00</span></div></div><a href="#" class="robey-button robey-button--black rb-ko__knop">Afrekenen<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="rb-ko__chev" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
   </section>
   <section class="rb-wagen" data-modus="voorverkoop">
-    <div class="rb-wagen__koprij"><h1 class="rb-kop1 rb-wagen__kop"><span>Winkelwagen</span><span class="robey-cart-label robey-cart-label--preorder">Productie</span></h1>
+    <div class="rb-wagen__koprij"><h1 class="rb-kop1 rb-wagen__kop"><span>Winkelwagen<span class="rb-aantal"></span></span><span class="robey-cart-label robey-cart-label--preorder">Productie</span></h1>
     <div class="rb-wagen__links"><button type="button" class="rb-wagen__wissel" data-wissel="voorraad"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12M15 4l3 3-3 3"/><path d="M18 17H6M9 14l-3 3 3 3"/></svg><span>Wissel naar Voorraad</span></button><a href="#" class="rb-cart__legen rb-cart__legen--kop" data-legen>Winkelwagen legen</a></div></div>
     <div class="rb-cart__tools">
       <span class="rb-cart__zoek"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Zoek</span></span>
@@ -2187,7 +2188,7 @@ function herbereken() {
   var beide = tot.voorraad.n > 0 && tot.voorverkoop.n > 0, n = tot.voorraad.n + tot.voorverkoop.n, b = tot.voorraad.b + tot.voorverkoop.b;
   ['voorraad', 'voorverkoop'].forEach(function (m) {
     var t = tot[m], korting = t.b * 0.30, netto = t.b - korting, verzend = t.n === 0 || netto >= 150 ? 0 : 5, w = document.querySelector('.rb-wagen[data-modus="' + m + '"]'), ko = w.querySelector('.rb-ko');
-    ko.querySelector('.rb-ko__stuks').textContent = '(' + t.n + (t.n === 1 ? ' stuk)' : ' stuks)');
+    ko.querySelector('.rb-ko__stuks').textContent = '(' + t.n + (t.n === 1 ? ' stuk)' : ' stuks)'); w.querySelector('.rb-aantal').innerHTML = t.n ? ' <span class="rb-aantal__haak">(' + t.n + '<span class="rb-sr">&nbsp;' + (t.n === 1 ? 'stuk' : 'stuks') + '</span>)</span>' : '';
     ko.querySelector('.rb-ko__verzend').innerHTML = verzend ? geld(verzend) : 'Gratis'; ko.querySelector('.rb-ko__uitleg').innerHTML = 'Gratis levering in Nederland vanaf <b>' + geld(150).replace(',00', '') + '</b> na korting.' + (t.n === 0 ? '' : netto >= 150 ? ' Je bestelling komt erboven.' : ' Nog <b>' + geld(150 - netto) + '</b>.');
    /* het bedrag waarop de drempel telt staat erbij: het totaal op de kaart bevat de verzendkosten en sluit er dus niet op aan (Dennis, 20 september) */
     ko.querySelector('.rb-ko__subtotaal').innerHTML = geld(t.b); ko.querySelector('.rb-ko__korting').innerHTML = '− ' + geld(korting); ko.querySelector('.rb-ko__netto').innerHTML = geld(netto); ko.querySelector('.rb-ko__totaal').innerHTML = geld(netto + verzend);
