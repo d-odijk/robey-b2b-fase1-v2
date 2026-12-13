@@ -2411,6 +2411,7 @@ function toon(id, kies) {
   header.classList.remove('is-mega', 'is-acc', 'is-mc');
   document.body.classList.remove('rb-kop-weg'); vorigeY = 0;
   document.querySelectorAll('.rb-zoekhouder.is-open').forEach(zoekDicht);
+  if (id !== 'zoek') document.querySelectorAll('.rb-zoek__veld').forEach(function (x) { x.value = ''; });   /* een andere pagina begint met een leeg zoekveld */
   document.querySelectorAll('.rb-mp').forEach(function (x) { x.remove(); });
   document.querySelectorAll('.rb-filters.is-open').forEach(function (f) { f.classList.remove('is-open'); });
   window.scrollTo(0, 0);
