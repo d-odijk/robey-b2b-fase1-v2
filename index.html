@@ -1699,6 +1699,10 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 .rb-azoek { min-width:0; }
 .rb-aantal__haak { white-space:nowrap; font-variant-numeric:tabular-nums; }   /* (120) gaat als geheel naar de volgende regel; vaste cijferbreedte, zodat label en wisselknop niet verspringen bij elke +1 */
 .rb-bewaar .rb-legen__kop { margin-bottom:16px; }   /* zonder uitlegregel eronder (Dennis, 13 december) */
+@media (min-width:1200px) {   /* vangnet bij een laag venster: het paneel scrolt zelf, Alle resultaten blijft onderaan zichtbaar */
+  .rb-zoekpaneel { max-height:calc(100vh - 120px); overflow-y:auto; overscroll-behavior:contain; }
+  .rb-zp__alle { position:sticky; bottom:0; background:var(--robey-color-white); }
+}
 /* account kiezen */
 .rb-acckies__uitleg { margin:0 0 18px; }
 .rb-otab td.rb-acckies__label { width:1%; }
@@ -2147,7 +2151,7 @@ document.addEventListener('click', function (e) {
 /* zoekresultaten: filtert de tegels op naam en artikelnummer, houdt de term in het zoekveld */
 function zoekFilter(term) {
   var q = term.trim().toLowerCase(), n = 0;
-  document.querySelectorAll('#rb-zoek .rb-tegel').forEach(function (t) { var ok = t.dataset.zoek.indexOf(q) >= 0; t.hidden = !ok; if (ok) n++; });
+  document.querySelectorAll('#rb-zoek .rb-tegel').forEach(function (t) { var ok = zoekPast(t.dataset.zoek, q); t.hidden = !ok; if (ok) n++; });
   document.querySelectorAll('#rb-zoek .rb-kop1__term').forEach(function (x) { x.textContent = '“' + term.trim() + '”'; });
   document.querySelectorAll('#rb-zoek .rb-zoekaantal').forEach(function (x) { x.textContent = n; });
   document.querySelector('#rb-zoek .rb-zoekleeg').hidden = n > 0;
@@ -2474,23 +2478,33 @@ document.addEventListener('click', function (e) {
 }, true);
 /* zoekpaneel: focus of typen opent; leeg veld toont POPULAIR, typen filtert live op naam en artikelnummer */
 var POPULAIR = ["RS1030", "RS5005", "RS1015", "RS4529"], zoekTimer = null;
+function zoekNorm(s) { return ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }   /* 'Half-Zip' en '2.0' als losse woorden */
+function zoekPast(tekst, q) { var t = zoekNorm(tekst); return zoekNorm(q).trim().split(' ').every(function (w) { return t.indexOf(' ' + w) >= 0; }) || (/[0-9]/.test(q) && tekst.toLowerCase().indexOf(q) >= 0); }
+function zoekTref(lijst, q) {   /* 0: naam of nummer begint ermee, 1: elk zoekwoord begint een woord ('cross sh'), 2: cijfers ergens in het nummer */
+  var qw = zoekNorm(q).trim().split(' '), cijfer = /[0-9]/.test(q);
+  return lijst.map(function (r) {
+    var naam = zoekNorm(r.dataset.naam), sku = (r.dataset.sku || '').toLowerCase();
+    var alle = qw.every(function (w) { return naam.indexOf(' ' + w) >= 0; });
+    return { r: r, s: (alle && naam.indexOf(' ' + qw[0]) === 0) || (sku && sku.indexOf(q) === 0) ? 0 : alle ? 1 : cijfer && sku.indexOf(q) > 0 ? 2 : -1 };
+  }).filter(function (x) { return x.s >= 0; }).sort(function (a, b) { return a.s - b.s; }).map(function (x) { return x.r; });
+}
 function zoekPaneel(h) {
   var veld = h.querySelector('.rb-zoek__veld'), q = veld.value.trim().toLowerCase(), pn = h.querySelector('.rb-zoekpaneel');
   var art = pn.querySelector('.rb-zp__art'), col = pn.querySelector('.rb-zp__col'), alle = pn.querySelector('.rb-zp__alle');
   var rijen = [].slice.call(document.querySelectorAll('.rb-zoekindex .rb-zrij:not(.rb-zrij--col)')), cols = [].slice.call(document.querySelectorAll('.rb-zoekindex .rb-zrij--col'));
-  var tref = q ? rijen.filter(function (r) { return (r.dataset.naam + ' ' + r.dataset.sku).toLowerCase().indexOf(q) >= 0; }) : POPULAIR.map(function (sku) { return rijen.filter(function (r) { return r.dataset.sku === sku; })[0]; }).filter(Boolean);
-  var ctref = q ? cols.filter(function (c) { return c.dataset.naam.toLowerCase().indexOf(q) >= 0; }) : [];
-  art.innerHTML = '<p class="rb-zp__kop">' + (q ? 'Artikelen' : 'Populair') + '</p>';
-  tref.slice(0, 5).forEach(function (r) { art.appendChild(r.cloneNode(true)); });
+  var tref = zoekTref(rijen, q), n;
+  var ctref = zoekTref(cols, q).slice(0, 2);
+  art.innerHTML = '<p class="rb-zp__kop">Artikelen</p>';
+  tref.slice(0, 4).forEach(function (r) { art.appendChild(r.cloneNode(true)); });
   if (!tref.length) art.innerHTML += '<p class="rb-zp__leeg">Geen artikelen gevonden voor “' + veld.value.trim() + '”. Probeer een artikelnummer.</p>';
   col.innerHTML = ''; ctref.forEach(function (c) { col.appendChild(c.cloneNode(true)); }); col.hidden = !ctref.length;
   alle.hidden = !q || !tref.length;
-  if (q) alle.querySelector('.rb-zp__alletekst').innerHTML = 'Alle ' + tref.length + (tref.length === 1 ? ' resultaat' : ' resultaten') + ' voor “' + veld.value.trim() + '”';
+  if (q) alle.querySelector('.rb-zp__alletekst').innerHTML = 'Alle ' + (n = [].filter.call(document.querySelectorAll('#rb-zoek .rb-tegel'), function (t) { return zoekPast(t.dataset.zoek, q); }).length) + (n === 1 ? ' resultaat' : ' resultaten') + ' voor “' + veld.value.trim() + '”';
 }
 function zoekOpen(h) { clearTimeout(zoekTimer); h.classList.add('is-open'); zoekPaneel(h); }
 function zoekDicht(h) { h.classList.remove('is-open'); }
-document.addEventListener('focusin', function (e) { var h = e.target.closest('.rb-zoekhouder'); if (h && e.target.classList.contains('rb-zoek__veld')) zoekOpen(h); });
-document.addEventListener('input', function (e) { var h = e.target.closest('.rb-zoekhouder'); if (h) { if (!h.classList.contains('is-open')) zoekOpen(h); else zoekPaneel(h); } });
+document.addEventListener('focusin', function (e) { var h = e.target.closest('.rb-zoekhouder'); if (h && e.target.classList.contains('rb-zoek__veld') && e.target.value.trim()) zoekOpen(h); });   /* terug in een gevuld veld: de treffers weer tonen */
+document.addEventListener('input', function (e) { var h = e.target.closest('.rb-zoekhouder'); if (h) { if (!e.target.value.trim()) zoekDicht(h); else if (!h.classList.contains('is-open')) zoekOpen(h); else zoekPaneel(h); } });
 document.querySelectorAll('.rb-zoekhouder').forEach(function (h) {
   h.addEventListener('mouseenter', function () { clearTimeout(zoekTimer); });
   h.addEventListener('mouseleave', function () { zoekTimer = setTimeout(function () { zoekDicht(h); }, 220); });
