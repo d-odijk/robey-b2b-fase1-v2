@@ -1723,6 +1723,9 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 @media (min-width:768px) {   /* lijsten in Mijn account: de eerste en laatste kolom zonder binnenruimte, de tekst begint waar de lijn begint (Dennis, 13 december) */
   .rb-account .rb-otab th:first-child, .rb-account .rb-otab td:first-child { padding-left:0; }
   .rb-account .rb-otab th:last-child, .rb-account .rb-otab td:last-child { padding-right:0; }
+  /* het hovervlak loopt 12 px buiten de lijn, zodat tekst en knoppen niet tegen de rand van het vlak staan */
+  .rb-account .rb-otab__rij:hover td:first-child { box-shadow:-12px 0 0 var(--robey-color-gray-1); }
+  .rb-account .rb-otab__rij:hover td:last-child { box-shadow:12px 0 0 var(--robey-color-gray-1); }
 }
 .rb-wagen__leeg { display:none; }
 .rb-cart__leegtekst { max-width:none; margin-top:24px; }   /* op één regel, los van de titel (Dennis, 13 december) */
