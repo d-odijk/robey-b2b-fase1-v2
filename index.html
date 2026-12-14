@@ -1796,12 +1796,11 @@ textarea.rb-bewaar__naam { height:auto; min-height:88px; padding:10px 12px; line
   .rb-ogeg__blok { grid-column:-2; }
   .rb-ometa--geg { grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(max-content,3fr); column-gap:48px; }   /* vaste verdeling, los van de lengte van de opmerking; de gegevens houden ruimte rechts (Dennis, 14 december) */
 }
-.rb-ogeg__blok > dt { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }   /* geen zichtbaar kopje: de dikke labels lijnen uit met de kopjes ernaast */
 .rb-order__arttitel { display:flex; align-items:center; gap:12px; }
 .rb-order__arttitel .robey-cart-label { position:relative; top:-1px; font-family:var(--robey-font-text); font-size:var(--robey-text-13); font-weight:600; text-transform:none; letter-spacing:0; }
 .rb-order__som { margin:6px 0 0; font-size:var(--robey-text-14); }   /* alleen het bedrag; de stuks staan achter Artikelen (Dennis, 13 december) */
 .rb-ogeg { display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 14px; margin:0; }
-.rb-ometa .rb-ogeg dt { margin:0; font-size:inherit; font-weight:600; color:var(--robey-color-black); }
+.rb-ometa .rb-ogeg dt { margin:0; font-size:inherit; font-weight:400; color:inherit; }   /* kop Ordergegevens zichtbaar, labels en waarden even zwaar: zonder kop leek het eerste label een kop (Dennis, 14 december) */
 .rb-ometa .rb-ogeg dd { margin:0; font-size:inherit; }
 /* filters en Exporteer: menu als Acties, links uitgelijnd onder een filter */
 .rb-atool .rb-acties > .rb-tb { font:inherit; color:inherit; cursor:pointer; }
@@ -1888,7 +1887,7 @@ body.rb-balk-weg .rb-rol { display:none; }
     <div class="rb-acc__uitrij"><a href="#" class="rb-acc__uit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Uitloggen</a></div>
   </div></div></div>
   <div class="rb-paneel rb-mc"><div class="rb-paneel__in"><div class="rb-mc__kaart">
-    <div class="rb-mc__kop"><div class="rb-mc__titel">Mijn winkelwagens</div><div class="rb-mc__sub">Voorraad en Productie reken je apart af</div></div>
+    <div class="rb-mc__kop"><div class="rb-mc__titel">Mijn winkelwagens</div><div class="rb-mc__sub">Voorraad- en productieorders reken je apart af</div></div>
     <div class="rb-mc__lijst">
       <a href="#" class="rb-mc__order" data-ga="cart" data-kies="voorraad"><span class="rb-mc__tekst"><span class="rb-mc__naam">Voorraad</span><span class="rb-mc__tel" data-modus="voorraad">103 stuks, &euro; 729,88</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5C5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
       <a href="#" class="rb-mc__order" data-ga="cart" data-kies="voorverkoop"><span class="rb-mc__tekst"><span class="rb-mc__naam">Productie</span><span class="rb-mc__tel" data-modus="voorverkoop">140 stuks, &euro; 3.107,20</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5C5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
