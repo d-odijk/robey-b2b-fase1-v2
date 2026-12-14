@@ -1846,11 +1846,10 @@ body.rb-balk-weg .rb-rol { display:none; }
 .rb-apager__keuze { font:inherit; color:var(--robey-color-black); height:36px; padding:0 8px; border:1px solid var(--robey-color-gray-3); border-radius:3px; background:var(--robey-color-white); }
 /* Facturen: alleen wat nog openstaat; tablet zonder datum */
 .rb-account.is-factopen .rb-otab__rij:not([data-open]), .rb-account.is-factopen .rb-okaart:not([data-open]), .rb-account.is-factopen .rb-apager { display:none; }
-/* Mijn gegevens: label en waarde naast elkaar; vanaf 1024 de twee blokken naast elkaar */
+/* Mijn gegevens: label en waarde naast elkaar; de blokken onder elkaar, ook op desktop (Dennis, 14 december) */
 .rb-gkaart .rb-gdl--lijst { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 24px; }
 .rb-gkaart .rb-gdl--lijst dt { margin:0; font-weight:400; color:var(--robey-color-gray-6); }
 .rb-gkaart .rb-gdl--lijst dd { margin:0; }
-@media (min-width:1024px) { .rb-gkaarten { display:grid; grid-template-columns:3fr 2fr; gap:16px; align-items:start; } .rb-gkaarten .rb-gkaart { margin:0; } }
 /* orderdetail: infosymbool in de maatkop */
 .rb-oc__kop { display:flex; justify-content:space-between; align-items:center; gap:4px; }
 .rb-ocinfo { display:flex; flex-shrink:0; position:relative; padding:0; border:0; background:none; cursor:pointer; }
