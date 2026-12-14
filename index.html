@@ -1847,7 +1847,8 @@ body.rb-balk-weg .rb-rol { display:none; }
 /* Facturen: alleen wat nog openstaat; tablet zonder datum */
 .rb-account.is-factopen .rb-otab__rij:not([data-open]), .rb-account.is-factopen .rb-okaart:not([data-open]), .rb-account.is-factopen .rb-apager { display:none; }
 /* Mijn gegevens: label en waarde naast elkaar; de blokken onder elkaar, ook op desktop (Dennis, 14 december) */
-.rb-gkaart .rb-gdl--lijst { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 24px; }
+.rb-gkaart .rb-gdl--lijst { display:grid; grid-template-columns:120px minmax(0,1fr); gap:6px 24px; }   /* vaste labelbreedte: in elk blok begint de tekst op dezelfde plek (Dennis, 14 december) */
+@media (min-width:768px) { .rb-gkaart .rb-gdl--lijst { grid-template-columns:160px minmax(0,1fr); } }
 .rb-gkaart .rb-gdl--lijst dt { margin:0; font-weight:400; color:var(--robey-color-gray-6); }
 .rb-gkaart .rb-gdl--lijst dd { margin:0; }
 /* orderdetail: infosymbool in de maatkop */
