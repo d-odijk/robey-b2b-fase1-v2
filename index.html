@@ -1499,6 +1499,7 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 .rb-opnieuwmelding--ok .rb-opnieuwmelding__dicht { margin-top:-6px; margin-bottom:-6px; }
 .rb-wagen .rb-opnieuwmelding { margin:12px 0 8px; }
 #rb-conceptorders .rb-opnieuwmelding { margin-top:4px; }
+@media (max-width:1339px) { #rb-cluborder .rb-opnieuwmelding { margin-top:22px; } }
 .rb-cleeg { margin:8px 0 0; font-size:var(--robey-text-14); line-height:1.6; color:var(--robey-color-gray-6); }
 .rb-order__knoppen .rb-tb--hoofd { background:var(--robey-color-black); border-color:var(--robey-color-black); color:var(--robey-color-white); font-weight:600; }
 .rb-order__knoppen .rb-tb--hoofd:hover { background:#33373A; border-color:#33373A; }
@@ -1541,6 +1542,7 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 .rb-ostrip__kies:focus-visible { outline:2px solid var(--robey-color-black); outline-offset:2px; }
 .rb-order__herkomst { margin-left:7px; }
 [data-orderstaat][hidden] { display:none !important; }
+.rb-opnieuwmelding + .rb-omelding[data-orderstaat="goed"] { display:none; }
 .rb-omelding b { display:block; font-weight:600; }
 .rb-omelding:not(.rb-omelding--info) { margin-bottom:16px; }
 .rb-order__beslis { display:contents; }
@@ -2971,7 +2973,7 @@ function clubBesluit(s) { document.querySelectorAll('#rb-cluborder [data-orderst
 document.addEventListener('click', function (e) {
   if (e.target.closest('[data-goedkeuren]')) { goedkeur.showModal(); return; }
   if (e.target.closest('[data-afwijzen]')) { afReden.value = ''; afJa.disabled = true; afwijs.showModal(); afReden.focus(); return; }
-  if (e.target.closest('[data-goedkeur-ja]')) { goedkeur.close(); clubBesluit('goed'); }
+  if (e.target.closest('[data-goedkeur-ja]')) { goedkeur.close(); clubBesluit('goed'); var pg = document.getElementById('rb-cluborder'); wagenMelding(pg, '<b>Goedgekeurd. Robey neemt de order in behandeling.</b>', pg.querySelector('.rb-omelding[data-orderstaat="goed"]'), true); }
 });
 afReden.addEventListener('input', function () { afJa.disabled = !afReden.value.trim(); });
 afwijs.querySelector('form').addEventListener('submit', function (e) {
