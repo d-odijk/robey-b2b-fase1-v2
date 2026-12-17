@@ -2571,9 +2571,9 @@ document.addEventListener('click', function (e) {
 var POPULAIR = ["RS1030", "RS5005", "RS1015", "RS4529"], zoekTimer = null;
 function zoekNorm(s) { return ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
 function zoekPast(tekst, q) { var t = zoekNorm(tekst); return zoekNorm(q).trim().split(' ').every(function (w) { return t.indexOf(' ' + w) >= 0; }) || (/[0-9]/.test(q) && tekst.toLowerCase().indexOf(q) >= 0) || zoekKleur(tekst, q).length > 0; }
-function zoekKleur(tekst, q) {
+function zoekKleur(tekst, q, codes) {
   var m = /^([a-z]*[0-9]+)[^a-z0-9]+([0-9]{0,3})$/.exec(q), sku = tekst.toLowerCase().split(' ').pop();
-  return m && sku.slice(-m[1].length) === m[1] ? Object.keys(zoekStalen(sku)).filter(function (k) { return k.indexOf(m[2]) === 0; }) : [];
+  return m && sku.slice(-m[1].length) === m[1] ? (codes || Object.keys(zoekStalen(sku))).filter(function (k) { return k.indexOf(m[2]) === 0; }) : [];
 }
 var ZOEKSTALEN = null;
 function zoekStalen(sku) {
@@ -2982,7 +2982,8 @@ function wagenZoek(w) {
   var v = w.querySelector('.rb-cart__zoek input'), q = v.value.trim().toLowerCase(), n = 0;
   w.querySelectorAll('.rb-wk').forEach(function (k) {
     var t = [].map.call(k.querySelectorAll('.rb-wk__titel, .rb-wk__naam, .rb-wk__code'), function (x) { return x.textContent; }).join(' ').toLowerCase();
-    var weg = !!q && t.indexOf(q) < 0; k.classList.toggle('is-zoekweg', weg); if (!weg && !k.hidden) n++;
+    var codes = [].map.call(k.querySelectorAll('.rb-wk__rij'), function (x) { return x.dataset.kleur; });
+    var weg = !!q && t.indexOf(q) < 0 && !zoekKleur(k.dataset.art, q, codes).length; k.classList.toggle('is-zoekweg', weg); if (!weg && !k.hidden) n++;
   });
   var geen = w.querySelector('.rb-cart__geen'); geen.hidden = !q || n > 0; geen.textContent = 'Geen artikelen gevonden voor “' + v.value.trim() + '”.';
 }
