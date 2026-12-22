@@ -2876,7 +2876,7 @@ bewaar.querySelector('form').addEventListener('submit', function (e) {
   if (legen) wagenZet(m, {}, false);
   conceptLeeg();
   if (legen) {
-    var pg = document.getElementById('rb-conceptorders'); toon('conceptorders');
+    var pg = document.getElementById('rb-conceptorders'); afLeeg(pg.querySelector('.rb-account')); toon('conceptorders');
     wagenMelding(pg, '<b>' + esc(naam) + (bijwerken ? ' overschreven' : ' bewaard als conceptorder') + '</b>', pg.querySelector('.rb-atool'), true);
   } else wagenMelding(w, '<b>' + esc(naam) + (bijwerken ? ' overschreven' : ' bewaard') + ' bij <a href="#" class="rb-lnk" data-ga="conceptorders">Conceptorders</a></b>', null, true);
 });
@@ -3013,6 +3013,7 @@ document.addEventListener('input', function (e) { if (e.target.closest('.rb-cart
 function wagenGeleegd(m) {
   var w = document.querySelector('.rb-wagen[data-modus="' + m + '"]'); w.querySelector('.rb-cart__zoek input').value = ''; wagenZoek(w);
   w.querySelectorAll('.rb-wk').forEach(function (k) { k.hidden = true; });
+  var oud = w.querySelector('.rb-opnieuwmelding'); if (oud) oud.remove();
   if (!document.querySelector('.rb-wagen.is-aan')) return;
   w.classList.add('is-geleegd'); wagenKies(m); herbereken(); window.scrollTo(0, 0);
 }
