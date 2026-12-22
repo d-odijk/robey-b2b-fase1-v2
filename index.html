@@ -2952,12 +2952,12 @@ function afFilter(pg) {
     var ok = Object.keys(f).every(function (k) { return !f[k] || (k === 'periode' ? inPeriode(r.dataset.datum, f[k]) : k === 'betaalstatus' ? r.dataset[k].split(' ').indexOf(f[k]) >= 0 : r.dataset[k] === f[k]); })
       && !(r.dataset.soort && r.dataset.soort !== 'eigen' && document.body.classList.contains('is-zonderclub'))
       && (!q || (r.dataset.zoek || r.textContent.toLowerCase()).indexOf(q) >= 0);
-    r.classList.toggle('is-afweg', !ok); if (ok && r.matches('.rb-otab__rij')) n++;
+    r.classList.toggle('is-afweg', !ok); if (ok && !r.hidden && r.matches('.rb-otab__rij')) n++;
   });
   pg.dataset.pagina = 1; pg.dataset.kaarten = KAARTEN; afToon(pg);
   var leeg = pg.querySelector('.rb-afilter__leeg');
   if (!leeg) { leeg = document.createElement('p'); leeg.className = 'rb-cleeg rb-afilter__leeg'; leeg.textContent = 'Geen resultaten.'; pg.querySelector('.rb-otab').after(leeg); }
-  leeg.hidden = !aan || n > 0; pg.querySelector('.rb-otab').hidden = aan && n === 0;
+  leeg.hidden = !aan || n > 0; pg.querySelector('.rb-otab').hidden = n === 0;
 }
 document.addEventListener('input', function (e) {
   var zk = e.target.closest('.rb-account .rb-azoek'); if (!zk || zk.closest('#rb-orderregels, #rb-accounts')) return;
